@@ -29,6 +29,7 @@ int main()
 
     // Degrade the original image (omit the 4th arg to skip saving)
     dense::matrix<dataType> noisy_img = degrade_image("castle.jpg", s, noise_var, "degraded_castle.png");
+    dense::matrix<dataType> initial_guess = read_img2UpscDenseMat("degraded_castle.png", s);
 
     // =====================================
     //      ChamPockSR_HuberTV
@@ -36,9 +37,9 @@ int main()
 
     dense::matrix<float> p = {4, 4, 2, 3};
     
-    std::cout << "p[0,0,0,0]: " << p.get_value_at(0) << std::endl;
-    std::cout << "p[3,3,0,0]: " << p.get_value_at(90) << std::endl;
-    std::cout << "p[3,3,1,0]: " << p.get_value_at(93) << std::endl;
-    std::cout << "p[3,3,0,1]: " << p.get_value_at(91) << std::endl;
+    std::cout << "p[0,0,0,0]: " << p(0,0,0,0) << std::endl;
+    std::cout << "p[3,3,0,0]: " << p(3,3,0,0) << std::endl;
+    std::cout << "p[3,3,1,0]: " << p(3,3,1,0) << std::endl;
+    std::cout << "p[3,3,0,1]: " << p(3,3,0,1) << std::endl;
     return 0;
 }

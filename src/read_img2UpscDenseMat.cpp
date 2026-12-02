@@ -7,7 +7,7 @@ dense::matrix<dataType> read_img2UpscDenseMat(const cv::String& img_path, int s)
         throw std::runtime_error("Error: Image path is empty");
     }
 
-    std::cout << "OpenCV reading image... " << std::endl;
+    std::cout << "OpenCV reading image for upscaling... " << std::endl;
 
     // RGB -> flat std::vector<dataType> (interleaved R, G, B)
     cv::Mat bgr = cv::imread(img_path, cv::IMREAD_COLOR);
