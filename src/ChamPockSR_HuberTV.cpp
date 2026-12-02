@@ -7,7 +7,7 @@ dense::matrix<dataType> ChamPockSR_HuberTV(
     float sgm1,
     float sgm2,
     float tau,
-    float max_iter,
+    int max_iter,
     float lamda,
     float alpha,
     float tol
@@ -38,14 +38,14 @@ dense::matrix<dataType> ChamPockSR_HuberTV(
         for (size_t c=0; c<3; c++)
         {
             // Returns a {HR_rows, HR_cols, 2} matrix for channel c
-            // dense::matrix<dataType> grad_c = opD(x_bar, c, HR_rows, HR_cols);
-            for (int r = 0; r < HR_rows; ++r)
+            dense::matrix<dataType> grad_c = opD(x_bar);
+            for (size_t r = 0; r < HR_rows; ++r)
             {
-                for (int col = 0; col < HR_cols; ++col)
+                for (size_t col = 0; col < HR_cols; ++col)
                 {
-                    for (int d = 0; d < 2; ++d)
+                    for (size_t d = 0; d < 2; ++d)
                     {
-                        // p(r, col, d, c) += sgm1 * grad_c(r, col, d);
+                        p(r, col, d, c) += sgm1 * grad_c(r, col, d);
                     }
                 }
             }

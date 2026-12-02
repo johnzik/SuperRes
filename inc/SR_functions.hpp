@@ -10,6 +10,10 @@
 #include <stdexcept>
 #include <cmath>
 
+// ========================================
+//      Image Manipulation with OpenCV
+// ========================================
+
 /**
  * @brief           Read image with openCV and convert it to a dense::matrix
  * @param img_path  A string containing the path of the image  
@@ -24,6 +28,7 @@ dense::matrix<dataType> CVmat2DenseMat(const cv::Mat& rgb);
 
 /**
  * @brief                   Adds Guassian noise to an OpenCV Mat
+ * @param rgb               An OpenCV Mat image
  * @param noise_variance    Noise vairance specified on the normalized [0, 1] scale
  * @param mean              Mean specified on the normalized [0, 1] scale
  */
@@ -47,6 +52,10 @@ dense::matrix<dataType> read_img2UpscDenseMat(const cv::String& img_path, int s)
  */
 dense::matrix<dataType> degrade_image(const cv::String& img_path, int s, float noise_var, const cv::String& save_path = "");
 
+// ========================================
+//      Algortihms & Operators
+// ========================================
+
 /**
  * @brief               A function that performs Chambolle-Pock's Super-Resolution
  *                      image upscaling and denoising with Huber Total Variation
@@ -68,10 +77,17 @@ dense::matrix<dataType> ChamPockSR_HuberTV(
     float sgm1,
     float sgm2,
     float tau,
-    float max_iter,
+    int max_iter,
     float lamda,
     float alpha,
     float tol
     );
+
+/**
+ * @brief       Forward Difference Operator D, calculates the forward differences
+ *              of an image dense::matrix 
+ * @param x     The matrix of which the gradient we will calculate
+ */
+dense::matrix<dataType> opD(dense::matrix<dataType> x);
 
 #endif
