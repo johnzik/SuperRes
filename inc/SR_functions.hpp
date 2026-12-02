@@ -88,6 +88,6 @@ dense::matrix<dataType> ChamPockSR_HuberTV(
  *              of an image dense::matrix 
  * @param x     The matrix of which the gradient we will calculate
  */
-dense::matrix<dataType> opD(dense::matrix<dataType> x);
+dense::matrix<dataType> opD(const dense::matrix<dataType>& x);
 
 #endif
